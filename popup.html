@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting Cost Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <span class="app-icon">⚡</span>
+        <h1 class="app-title">Meeting Cost Calculator</h1>
+      </div>
+      <button id="settingsBtn" class="icon-btn gear-icon" title="Settings">⚙️</button>
+    </header>
+
+    <main class="main-content">
+      <div class="cost-card">
+        <div class="cost-label">Real-time Cost</div>
+        <div id="costValue" class="cost-amount glitch-text">$0.00</div>
+        <div id="timer" class="timer-display">00:00:00</div>
+        <div class="rate-summary">
+          <span id="participantCount">0 participants</span>
+          <span class="dot">•</span>
+          <span id="hourlyTotal">$0/hr total</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn-primary">Start Meeting</button>
+        <button id="stopBtn" class="btn-secondary">Pause</button>
+        <button id="resetBtn" class="btn-danger">Reset Timer</button>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">Salary Presets</h2>
+          <button id="selectAllBtn" class="text-btn">Select All</button>
+        </div>
+        
+        <div id="itemsList" class="items-list"></div>
+        
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">👥</div>
+          <p class="empty-title">No team members yet</p>
+          <p class="empty-hint">Add presets below to calculate meeting costs</p>
+          <button id="addSampleBtn" class="btn-ghost">Add Sample Team</button>
+        </div>
+      </div>
+
+      <form id="addForm" class="add-form">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="roleInput" class="form-input" placeholder="Role (e.g. Senior Engineer)" required autocomplete="off">
+          </div>
+          <div class="form-group narrow">
+            <input type="number" id="rateInput" class="form-input" placeholder="$/hr" min="1" max="1000" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-add">Add Team Member</button>
+      </form>
+    </main>
+
+    <div id="toast" class="toast"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
